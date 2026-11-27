@@ -15,7 +15,7 @@ export default async function PostPermalink({ params }) {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
 
-  // Not signed in (this includes the WhatsApp/Telegram preview robot): answer
+  // JUST incase ,Not signed in (this includes the WhatsApp/Telegram preview robot): answer
   // with this page's preview tags, then send real people to sign in.
   if (!user) return <ClientRedirect to={'/auth?next=' + encodeURIComponent('/?openpost=' + id)} />
 
